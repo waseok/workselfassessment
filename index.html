@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>교직원 업무 자가진단 체크리스트</title>
+<style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+        .header p { margin: 10px 0 0 0; font-size: 16px; opacity: 0.9; }
+        
+        .content { padding: 30px; }
+        
+        .section {
+            margin-bottom: 35px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            color: white;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* 영역별 색상 */
+        .section:nth-child(3) .section-header { background: #e74c3c; } /* 업무 계획 - 빨강 */
+        .section:nth-child(4) .section-header { background: #3498db; } /* 디지털 - 파랑 */
+        .section:nth-child(5) .section-header { background: #2ecc71; } /* 소통 - 초록 */
+        .section:nth-child(6) .section-header { background: #f39c12; } /* 시간관리 - 주황 */
+        .section:nth-child(7) .section-header { background: #9b59b6; } /* 문서 - 보라 */
+        .section:nth-child(8) .section-header { background: #1abc9c; } /* 자동화 - 청록 */
+        .section:nth-child(9) .section-header { background: #e67e22; } /* 갈등대응 - 진주황 */
+        .section:nth-child(10) .section-header { background: #34495e; } /* 우선순위 - 회색 */
+        
+        .section-header .icon { margin-right: 10px; font-size: 20px; }
+        
+        .questions { padding: 20px; }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #2c3e50;
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 8px;
+            transform: scale(1.2);
+            accent-color: #2c3e50;
+        }
+        
+        .option label {
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .calculate-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.2s;
+        }
+        
+        .calculate-btn:hover {
+            background: #34495e;
+        }
+        
+        .calculate-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .results h3 {
+            color: #333;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        
+        .score-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        
+        .score-item.total {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .suggestions {
+            margin-top: 20px;
+        }
+        
+        .suggestion-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .strength-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #51cf66;
+        }
+        
+        .progress-indicator {
+            text-align: center;
+            margin: 20px 0;
+            color: #666;
+        }
+    </style>
+
+<style>
+/* Ensure section header backgrounds are applied based on section order within .content */
+.content > .section .section-header { background: #e0e0e0; } /* default fallback */
+.content > .section:nth-of-type(1) .section-header { background: #e74c3c; }  /* 업무 계획 - 빨강 */
+.content > .section:nth-of-type(2) .section-header { background: #3498db; }  /* 디지털 - 파랑 */
+.content > .section:nth-of-type(3) .section-header { background: #2ecc71; }  /* 소통 - 초록 */
+.content > .section:nth-of-type(4) .section-header { background: #f39c12; }  /* 시간관리 - 주황 */
+.content > .section:nth-of-type(5) .section-header { background: #9b59b6; }  /* 문서 - 보라 */
+.content > .section:nth-of-type(6) .section-header { background: #1abc9c; }  /* 자동화 - 청록 */
+.content > .section:nth-of-type(7) .section-header { background: #e67e22; }  /* 갈등대응 - 진주황 */
+.content > .section:nth-of-type(8) .section-header { background: #34495e; }  /* 우선순위 - 회색 */
+</style>
+
+</head><body><div class="container"><div class="header">
+<h1>🎯 교직원 업무 자가진단 체크리스트</h1>
+<p style="font-size: 14px; opacity: 0.8; margin: 5px 0;">제작: 와석초등학교 교무행정업무팀</p>
+<p>나의 업무 역량을 점검하고 개선 방향을 찾아보세요!</p>
+</div><div class="content"><div class="progress-indicator">
+<p>📊 총 <span id="totalQuestions">40</span>개 문항으로 구성되어 있습니다</p>
+</div><div class="section"><div class="section-header"><span class="icon">📋</span> 업무 계획 및 조직화 (5문항)</div><div class="questions"><div class="question" data-category="planning">
+<div class="question-text">1. 학기 초에 연간 업무 계획을 체계적으로 수립한다</div>
+<div class="options">
+<div class="option"><input id="q1_1" name="q1" type="radio" value="1"/><label for="q1_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q1_2" name="q1" type="radio" value="2"/><label for="q1_2">그렇지 않다</label></div>
+<div class="option"><input id="q1_3" name="q1" type="radio" value="3"/><label for="q1_3">보통이다</label></div>
+<div class="option"><input id="q1_4" name="q1" type="radio" value="4"/><label for="q1_4">그렇다</label></div>
+<div class="option"><input id="q1_5" name="q1" type="radio" value="5"/><label for="q1_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="planning">
+<div class="question-text">2. 업무 우선순위를 명확하게 설정하고 관리한다</div>
+<div class="options">
+<div class="option"><input id="q2_1" name="q2" type="radio" value="1"/><label for="q2_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q2_2" name="q2" type="radio" value="2"/><label for="q2_2">그렇지 않다</label></div>
+<div class="option"><input id="q2_3" name="q2" type="radio" value="3"/><label for="q2_3">보통이다</label></div>
+<div class="option"><input id="q2_4" name="q2" type="radio" value="4"/><label for="q2_4">그렇다</label></div>
+<div class="option"><input id="q2_5" name="q2" type="radio" value="5"/><label for="q2_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="planning">
+<div class="question-text">3. 업무별 데드라인을 잘 지키며 여유 있게 완료한다</div>
+<div class="options">
+<div class="option"><input id="q3_1" name="q3" type="radio" value="1"/><label for="q3_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q3_2" name="q3" type="radio" value="2"/><label for="q3_2">그렇지 않다</label></div>
+<div class="option"><input id="q3_3" name="q3" type="radio" value="3"/><label for="q3_3">보통이다</label></div>
+<div class="option"><input id="q3_4" name="q3" type="radio" value="4"/><label for="q3_4">그렇다</label></div>
+<div class="option"><input id="q3_5" name="q3" type="radio" value="5"/><label for="q3_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="planning">
+<div class="question-text">4. 업무 관련 자료와 파일을 체계적으로 정리하여 보관한다</div>
+<div class="options">
+<div class="option"><input id="q4_1" name="q4" type="radio" value="1"/><label for="q4_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q4_2" name="q4" type="radio" value="2"/><label for="q4_2">그렇지 않다</label></div>
+<div class="option"><input id="q4_3" name="q4" type="radio" value="3"/><label for="q4_3">보통이다</label></div>
+<div class="option"><input id="q4_4" name="q4" type="radio" value="4"/><label for="q4_4">그렇다</label></div>
+<div class="option"><input id="q4_5" name="q4" type="radio" value="5"/><label for="q4_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="planning">
+<div class="question-text">5. 업무 진행 상황을 정기적으로 점검하고 조정한다</div>
+<div class="options">
+<div class="option"><input id="q5_1" name="q5" type="radio" value="1"/><label for="q5_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q5_2" name="q5" type="radio" value="2"/><label for="q5_2">그렇지 않다</label></div>
+<div class="option"><input id="q5_3" name="q5" type="radio" value="3"/><label for="q5_3">보통이다</label></div>
+<div class="option"><input id="q5_4" name="q5" type="radio" value="4"/><label for="q5_4">그렇다</label></div>
+<div class="option"><input id="q5_5" name="q5" type="radio" value="5"/><label for="q5_5">매우 그렇다</label></div>
+</div>
+</div></div></div><div class="section"><div class="section-header"><span class="icon">💻</span> 디지털 활용 능력 (5문항)</div><div class="questions"><div class="question" data-category="digital">
+<div class="question-text">6. 구글 워크스페이스(드라이브, 문서, 시트 등)를 능숙하게 활용한다</div>
+<div class="options">
+<div class="option"><input id="q6_1" name="q6" type="radio" value="1"/><label for="q6_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q6_2" name="q6" type="radio" value="2"/><label for="q6_2">그렇지 않다</label></div>
+<div class="option"><input id="q6_3" name="q6" type="radio" value="3"/><label for="q6_3">보통이다</label></div>
+<div class="option"><input id="q6_4" name="q6" type="radio" value="4"/><label for="q6_4">그렇다</label></div>
+<div class="option"><input id="q6_5" name="q6" type="radio" value="5"/><label for="q6_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="digital">
+<div class="question-text">7. 노션, 원드라이브 등 협업 플랫폼을 활용하여 업무를 처리한다</div>
+<div class="options">
+<div class="option"><input id="q7_1" name="q7" type="radio" value="1"/><label for="q7_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q7_2" name="q7" type="radio" value="2"/><label for="q7_2">그렇지 않다</label></div>
+<div class="option"><input id="q7_3" name="q7" type="radio" value="3"/><label for="q7_3">보통이다</label></div>
+<div class="option"><input id="q7_4" name="q7" type="radio" value="4"/><label for="q7_4">그렇다</label></div>
+<div class="option"><input id="q7_5" name="q7" type="radio" value="5"/><label for="q7_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="digital">
+<div class="question-text">8. ChatGPT, Claude 등 AI 도구를 업무에 효과적으로 활용한다</div>
+<div class="options">
+<div class="option"><input id="q8_1" name="q8" type="radio" value="1"/><label for="q8_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q8_2" name="q8" type="radio" value="2"/><label for="q8_2">그렇지 않다</label></div>
+<div class="option"><input id="q8_3" name="q8" type="radio" value="3"/><label for="q8_3">보통이다</label></div>
+<div class="option"><input id="q8_4" name="q8" type="radio" value="4"/><label for="q8_4">그렇다</label></div>
+<div class="option"><input id="q8_5" name="q8" type="radio" value="5"/><label for="q8_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="digital">
+<div class="question-text">9. 온라인 설문 도구(구글 폼 등)를 활용하여 자료를 수집한다</div>
+<div class="options">
+<div class="option"><input id="q9_1" name="q9" type="radio" value="1"/><label for="q9_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q9_2" name="q9" type="radio" value="2"/><label for="q9_2">그렇지 않다</label></div>
+<div class="option"><input id="q9_3" name="q9" type="radio" value="3"/><label for="q9_3">보통이다</label></div>
+<div class="option"><input id="q9_4" name="q9" type="radio" value="4"/><label for="q9_4">그렇다</label></div>
+<div class="option"><input id="q9_5" name="q9" type="radio" value="5"/><label for="q9_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="digital">
+<div class="question-text">10. 디지털 도구의 새로운 기능을 스스로 학습하고 적용한다</div>
+<div class="options">
+<div class="option"><input id="q10_1" name="q10" type="radio" value="1"/><label for="q10_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q10_2" name="q10" type="radio" value="2"/><label for="q10_2">그렇지 않다</label></div>
+<div class="option"><input id="q10_3" name="q10" type="radio" value="3"/><label for="q10_3">보통이다</label></div>
+<div class="option"><input id="q10_4" name="q10" type="radio" value="4"/><label for="q10_4">그렇다</label></div>
+<div class="option"><input id="q10_5" name="q10" type="radio" value="5"/><label for="q10_5">매우 그렇다</label></div>
+</div>
+</div></div></div><div class="section"><div class="section-header"><span class="icon">🤝</span> 소통 및 협업 (5문항)</div><div class="questions"><div class="question" data-category="communication">
+<div class="question-text">11. 동료들과 원활하게 소통하며 협력적으로 업무를 처리한다</div>
+<div class="options">
+<div class="option"><input id="q11_1" name="q11" type="radio" value="1"/><label for="q11_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q11_2" name="q11" type="radio" value="2"/><label for="q11_2">그렇지 않다</label></div>
+<div class="option"><input id="q11_3" name="q11" type="radio" value="3"/><label for="q11_3">보통이다</label></div>
+<div class="option"><input id="q11_4" name="q11" type="radio" value="4"/><label for="q11_4">그렇다</label></div>
+<div class="option"><input id="q11_5" name="q11" type="radio" value="5"/><label for="q11_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="communication">
+<div class="question-text">12. 회의에서 자신의 의견을 명확하게 표현하고 경청한다</div>
+<div class="options">
+<div class="option"><input id="q12_1" name="q12" type="radio" value="1"/><label for="q12_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q12_2" name="q12" type="radio" value="2"/><label for="q12_2">그렇지 않다</label></div>
+<div class="option"><input id="q12_3" name="q12" type="radio" value="3"/><label for="q12_3">보통이다</label></div>
+<div class="option"><input id="q12_4" name="q12" type="radio" value="4"/><label for="q12_4">그렇다</label></div>
+<div class="option"><input id="q12_5" name="q12" type="radio" value="5"/><label for="q12_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="communication">
+<div class="question-text">13. 학부모와의 상담 및 소통을 효과적으로 진행한다</div>
+<div class="options">
+<div class="option"><input id="q13_1" name="q13" type="radio" value="1"/><label for="q13_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q13_2" name="q13" type="radio" value="2"/><label for="q13_2">그렇지 않다</label></div>
+<div class="option"><input id="q13_3" name="q13" type="radio" value="3"/><label for="q13_3">보통이다</label></div>
+<div class="option"><input id="q13_4" name="q13" type="radio" value="4"/><label for="q13_4">그렇다</label></div>
+<div class="option"><input id="q13_5" name="q13" type="radio" value="5"/><label for="q13_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="communication">
+<div class="question-text">14. 업무 관련 정보를 동료들과 적극적으로 공유한다</div>
+<div class="options">
+<div class="option"><input id="q14_1" name="q14" type="radio" value="1"/><label for="q14_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q14_2" name="q14" type="radio" value="2"/><label for="q14_2">그렇지 않다</label></div>
+<div class="option"><input id="q14_3" name="q14" type="radio" value="3"/><label for="q14_3">보통이다</label></div>
+<div class="option"><input id="q14_4" name="q14" type="radio" value="4"/><label for="q14_4">그렇다</label></div>
+<div class="option"><input id="q14_5" name="q14" type="radio" value="5"/><label for="q14_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="communication">
+<div class="question-text">15. 갈등 상황에서 중재하고 해결책을 찾으려 노력한다</div>
+<div class="options">
+<div class="option"><input id="q15_1" name="q15" type="radio" value="1"/><label for="q15_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q15_2" name="q15" type="radio" value="2"/><label for="q15_2">그렇지 않다</label></div>
+<div class="option"><input id="q15_3" name="q15" type="radio" value="3"/><label for="q15_3">보통이다</label></div>
+<div class="option"><input id="q15_4" name="q15" type="radio" value="4"/><label for="q15_4">그렇다</label></div>
+<div class="option"><input id="q15_5" name="q15" type="radio" value="5"/><label for="q15_5">매우 그렇다</label></div>
+</div>
+</div></div></div><div class="section"><div class="section-header"><span class="icon">⏰</span> 시간 관리 (5문항)</div><div class="questions"><div class="question" data-category="time">
+<div class="question-text">16. 하루 업무 스케줄을 미리 계획하고 실행한다</div>
+<div class="options">
+<div class="option"><input id="q16_1" name="q16" type="radio" value="1"/><label for="q16_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q16_2" name="q16" type="radio" value="2"/><label for="q16_2">그렇지 않다</label></div>
+<div class="option"><input id="q16_3" name="q16" type="radio" value="3"/><label for="q16_3">보통이다</label></div>
+<div class="option"><input id="q16_4" name="q16" type="radio" value="4"/><label for="q16_4">그렇다</label></div>
+<div class="option"><input id="q16_5" name="q16" type="radio" value="5"/><label for="q16_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="time">
+<div class="question-text">17. 중요한 업무에 충분한 시간을 할애하고 집중한다</div>
+<div class="options">
+<div class="option"><input id="q17_1" name="q17" type="radio" value="1"/><label for="q17_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q17_2" name="q17" type="radio" value="2"/><label for="q17_2">그렇지 않다</label></div>
+<div class="option"><input id="q17_3" name="q17" type="radio" value="3"/><label for="q17_3">보통이다</label></div>
+<div class="option"><input id="q17_4" name="q17" type="radio" value="4"/><label for="q17_4">그렇다</label></div>
+<div class="option"><input id="q17_5" name="q17" type="radio" value="5"/><label for="q17_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="time">
+<div class="question-text">18. 업무 중 불필요한 시간 낭비 요소를 파악하고 개선한다</div>
+<div class="options">
+<div class="option"><input id="q18_1" name="q18" type="radio" value="1"/><label for="q18_1">전혀 그렇지 않다</label></div><div class="option"><input id="q18_2" name="q18" type="radio" value="2"/><label for="q18_2">그렇지 않다</label></div><div class="option"><input id="q18_3" name="q18" type="radio" value="3"/><label for="q18_3">보통이다</label></div><div class="option"><input id="q18_4" name="q18" type="radio" value="4"/><label for="q18_4">그렇다</label></div><div class="option"><input id="q18_5" name="q18" type="radio" value="5"/><label for="q18_5">매우 그렇다</label></div></div></div><div class="question" data-category="time">
+<div class="question-text">19. 멀티태스킹보다는 한 번에 한 가지 업무에 집중한다</div>
+<div class="options">
+<div class="option"><input id="q19_1" name="q19" type="radio" value="1"/><label for="q19_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q19_2" name="q19" type="radio" value="2"/><label for="q19_2">그렇지 않다</label></div>
+<div class="option"><input id="q19_3" name="q19" type="radio" value="3"/><label for="q19_3">보통이다</label></div>
+<div class="option"><input id="q19_4" name="q19" type="radio" value="4"/><label for="q19_4">그렇다</label></div>
+<div class="option"><input id="q19_5" name="q19" type="radio" value="5"/><label for="q19_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="time">
+<div class="question-text">20. 업무와 개인 시간의 균형을 잘 맞춘다</div>
+<div class="options">
+<div class="option"><input id="q20_1" name="q20" type="radio" value="1"/><label for="q20_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q20_2" name="q20" type="radio" value="2"/><label for="q20_2">그렇지 않다</label></div>
+<div class="option"><input id="q20_3" name="q20" type="radio" value="3"/><label for="q20_3">보통이다</label></div>
+<div class="option"><input id="q20_4" name="q20" type="radio" value="4"/><label for="q20_4">그렇다</label></div>
+<div class="option"><input id="q20_5" name="q20" type="radio" value="5"/><label for="q20_5">매우 그렇다</label></div>
+</div>
+</div></div></div><div class="section"><div class="section-header"><span class="icon">📊</span> 문서 작성 및 관리 (5문항)</div><div class="questions"><div class="question" data-category="document">
+<div class="question-text">21. 공문서와 보고서를 명확하고 체계적으로 작성한다</div>
+<div class="options">
+<div class="option"><input id="q21_1" name="q21" type="radio" value="1"/><label for="q21_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q21_2" name="q21" type="radio" value="2"/><label for="q21_2">그렇지 않다</label></div>
+<div class="option"><input id="q21_3" name="q21" type="radio" value="3"/><label for="q21_3">보통이다</label></div>
+<div class="option"><input id="q21_4" name="q21" type="radio" value="4"/><label for="q21_4">그렇다</label></div>
+<div class="option"><input id="q21_5" name="q21" type="radio" value="5"/><label for="q21_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="document">
+<div class="question-text">22. 데이터와 통계를 효과적으로 정리하고 시각화한다</div>
+<div class="options">
+<div class="option"><input id="q22_1" name="q22" type="radio" value="1"/><label for="q22_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q22_2" name="q22" type="radio" value="2"/><label for="q22_2">그렇지 않다</label></div>
+<div class="option"><input id="q22_3" name="q22" type="radio" value="3"/><label for="q22_3">보통이다</label></div>
+<div class="option"><input id="q22_4" name="q22" type="radio" value="4"/><label for="q22_4">그렇다</label></div>
+<div class="option"><input id="q22_5" name="q22" type="radio" value="5"/><label for="q22_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="document">
+<div class="question-text">23. 기존 양식과 템플릿을 활용하여 업무 효율성을 높인다</div>
+<div class="options">
+<div class="option"><input id="q23_1" name="q23" type="radio" value="1"/><label for="q23_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q23_2" name="q23" type="radio" value="2"/><label for="q23_2">그렇지 않다</label></div>
+<div class="option"><input id="q23_3" name="q23" type="radio" value="3"/><label for="q23_3">보통이다</label></div>
+<div class="option"><input id="q23_4" name="q23" type="radio" value="4"/><label for="q23_4">그렇다</label></div>
+<div class="option"><input id="q23_5" name="q23" type="radio" value="5"/><label for="q23_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="document">
+<div class="question-text">24. 문서의 버전 관리와 백업을 체계적으로 한다</div>
+<div class="options">
+<div class="option"><input id="q24_1" name="q24" type="radio" value="1"/><label for="q24_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q24_2" name="q24" type="radio" value="2"/><label for="q24_2">그렇지 않다</label></div>
+<div class="option"><input id="q24_3" name="q24" type="radio" value="3"/><label for="q24_3">보통이다</label></div>
+<div class="option"><input id="q24_4" name="q24" type="radio" value="4"/><label for="q24_4">그렇다</label></div>
+<div class="option"><input id="q24_5" name="q24" type="radio" value="5"/><label for="q24_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="document">
+<div class="question-text">25. 회의록과 업무 일지를 정확하게 작성하고 관리한다</div>
+<div class="options">
+<div class="option"><input id="q25_1" name="q25" type="radio" value="1"/><label for="q25_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q25_2" name="q25" type="radio" value="2"/><label for="q25_2">그렇지 않다</label></div>
+<div class="option"><input id="q25_3" name="q25" type="radio" value="3"/><label for="q25_3">보통이다</label></div>
+<div class="option"><input id="q25_4" name="q25" type="radio" value="4"/><label for="q25_4">그렇다</label></div>
+<div class="option"><input id="q25_5" name="q25" type="radio" value="5"/><label for="q25_5">매우 그렇다</label></div>
+</div>
+</div></div></div><div class="section"><div class="section-header"><span class="icon">🔄</span> 업무 자동화/효율화 (5문항)</div><div class="questions"><div class="question" data-category="automation">
+<div class="question-text">26. 반복적인 업무를 자동화하는 방법을 찾아 적용한다</div>
+<div class="options">
+<div class="option"><input id="q26_1" name="q26" type="radio" value="1"/><label for="q26_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q26_2" name="q26" type="radio" value="2"/><label for="q26_2">그렇지 않다</label></div>
+<div class="option"><input id="q26_3" name="q26" type="radio" value="3"/><label for="q26_3">보통이다</label></div>
+<div class="option"><input id="q26_4" name="q26" type="radio" value="4"/><label for="q26_4">그렇다</label></div>
+<div class="option"><input id="q26_5" name="q26" type="radio" value="5"/><label for="q26_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="automation">
+<div class="question-text">27. 업무 프로세스를 개선하고 간소화하려고 노력한다</div>
+<div class="options">
+<div class="option"><input id="q27_1" name="q27" type="radio" value="1"/><label for="q27_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q27_2" name="q27" type="radio" value="2"/><label for="q27_2">그렇지 않다</label></div>
+<div class="option"><input id="q27_3" name="q27" type="radio" value="3"/><label for="q27_3">보통이다</label></div>
+<div class="option"><input id="q27_4" name="q27" type="radio" value="4"/><label for="q27_4">그렇다</label></div>
+<div class="option"><input id="q27_5" name="q27" type="radio" value="5"/><label for="q27_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="automation">
+<div class="question-text">28. 업무 효율화 도구(매크로, 자동화 프로그램 등)를 활용한다</div>
+<div class="options">
+<div class="option"><input id="q28_1" name="q28" type="radio" value="1"/><label for="q28_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q28_2" name="q28" type="radio" value="2"/><label for="q28_2">그렇지 않다</label></div>
+<div class="option"><input id="q28_3" name="q28" type="radio" value="3"/><label for="q28_3">보통이다</label></div>
+<div class="option"><input id="q28_4" name="q28" type="radio" value="4"/><label for="q28_4">그렇다</label></div>
+<div class="option"><input id="q28_5" name="q28" type="radio" value="5"/><label for="q28_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="automation">
+<div class="question-text">29. 업무 개선 아이디어를 동료들과 공유하고 실행한다</div>
+<div class="options">
+<div class="option"><input id="q29_1" name="q29" type="radio" value="1"/><label for="q29_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q29_2" name="q29" type="radio" value="2"/><label for="q29_2">그렇지 않다</label></div>
+<div class="option"><input id="q29_3" name="q29" type="radio" value="3"/><label for="q29_3">보통이다</label></div>
+<div class="option"><input id="q29_4" name="q29" type="radio" value="4"/><label for="q29_4">그렇다</label></div>
+<div class="option"><input id="q29_5" name="q29" type="radio" value="5"/><label for="q29_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="automation">
+<div class="question-text">30. 새로운 업무 도구나 방법론을 적극적으로 학습하고 도입한다</div>
+<div class="options">
+<div class="option"><input id="q30_1" name="q30" type="radio" value="1"/><label for="q30_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q30_2" name="q30" type="radio" value="2"/><label for="q30_2">그렇지 않다</label></div>
+<div class="option"><input id="q30_3" name="q30" type="radio" value="3"/><label for="q30_3">보통이다</label></div>
+<div class="option"><input id="q30_4" name="q30" type="radio" value="4"/><label for="q30_4">그렇다</label></div>
+<div class="option"><input id="q30_5" name="q30" type="radio" value="5"/><label for="q30_5">매우 그렇다</label></div>
+</div>
+</div></div></div><div class="section"><div class="section-header"><span class="icon">📞</span> 민원 및 갈등 대응 (5문항)</div><div class="questions"><div class="question" data-category="conflict">
+<div class="question-text">31. 학부모나 민원인의 요청을 차분하게 듣고 대응한다</div>
+<div class="options">
+<div class="option"><input id="q31_1" name="q31" type="radio" value="1"/><label for="q31_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q31_2" name="q31" type="radio" value="2"/><label for="q31_2">그렇지 않다</label></div>
+<div class="option"><input id="q31_3" name="q31" type="radio" value="3"/><label for="q31_3">보통이다</label></div>
+<div class="option"><input id="q31_4" name="q31" type="radio" value="4"/><label for="q31_4">그렇다</label></div>
+<div class="option"><input id="q31_5" name="q31" type="radio" value="5"/><label for="q31_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="conflict">
+<div class="question-text">32. 업무상 갈등이 생겼을 때 객관적으로 상황을 판단한다</div>
+<div class="options">
+<div class="option"><input id="q32_1" name="q32" type="radio" value="1"/><label for="q32_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q32_2" name="q32" type="radio" value="2"/><label for="q32_2">그렇지 않다</label></div>
+<div class="option"><input id="q32_3" name="q32" type="radio" value="3"/><label for="q32_3">보통이다</label></div>
+<div class="option"><input id="q32_4" name="q32" type="radio" value="4"/><label for="q32_4">그렇다</label></div>
+<div class="option"><input id="q32_5" name="q32" type="radio" value="5"/><label for="q32_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="conflict">
+<div class="question-text">33. 스트레스 상황에서도 감정을 조절하며 업무를 처리한다</div>
+<div class="options">
+<div class="option"><input id="q33_1" name="q33" type="radio" value="1"/><label for="q33_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q33_2" name="q33" type="radio" value="2"/><label for="q33_2">그렇지 않다</label></div>
+<div class="option"><input id="q33_3" name="q33" type="radio" value="3"/><label for="q33_3">보통이다</label></div>
+<div class="option"><input id="q33_4" name="q33" type="radio" value="4"/><label for="q33_4">그렇다</label></div>
+<div class="option"><input id="q33_5" name="q33" type="radio" value="5"/><label for="q33_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="conflict">
+<div class="question-text">34. 어려운 상황에서 적절한 상급자나 동료에게 도움을 요청한다</div>
+<div class="options">
+<div class="option"><input id="q34_1" name="q34" type="radio" value="1"/><label for="q34_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q34_2" name="q34" type="radio" value="2"/><label for="q34_2">그렇지 않다</label></div>
+<div class="option"><input id="q34_3" name="q34" type="radio" value="3"/><label for="q34_3">보통이다</label></div>
+<div class="option"><input id="q34_4" name="q34" type="radio" value="4"/><label for="q34_4">그렇다</label></div>
+<div class="option"><input id="q34_5" name="q34" type="radio" value="5"/><label for="q34_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="conflict">
+<div class="question-text">35. 민원 처리 과정을 기록하고 후속 조치를 철저히 한다</div>
+<div class="options">
+<div class="option"><input id="q35_1" name="q35" type="radio" value="1"/><label for="q35_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q35_2" name="q35" type="radio" value="2"/><label for="q35_2">그렇지 않다</label></div>
+<div class="option"><input id="q35_3" name="q35" type="radio" value="3"/><label for="q35_3">보통이다</label></div>
+<div class="option"><input id="q35_4" name="q35" type="radio" value="4"/><label for="q35_4">그렇다</label></div>
+<div class="option"><input id="q35_5" name="q35" type="radio" value="5"/><label for="q35_5">매우 그렇다</label></div>
+</div>
+</div></div></div><div class="section"><div class="section-header"><span class="icon">🎯</span> 우선순위 설정 (5문항)</div><div class="questions"><div class="question" data-category="priority">
+<div class="question-text">36. 긴급한 업무와 중요한 업무를 구분하여 처리한다</div>
+<div class="options">
+<div class="option"><input id="q36_1" name="q36" type="radio" value="1"/><label for="q36_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q36_2" name="q36" type="radio" value="2"/><label for="q36_2">그렇지 않다</label></div>
+<div class="option"><input id="q36_3" name="q36" type="radio" value="3"/><label for="q36_3">보통이다</label></div>
+<div class="option"><input id="q36_4" name="q36" type="radio" value="4"/><label for="q36_4">그렇다</label></div>
+<div class="option"><input id="q36_5" name="q36" type="radio" value="5"/><label for="q36_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="priority">
+<div class="question-text">37. 학생 안전과 관련된 업무를 최우선으로 처리한다</div>
+<div class="options">
+<div class="option"><input id="q37_1" name="q37" type="radio" value="1"/><label for="q37_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q37_2" name="q37" type="radio" value="2"/><label for="q37_2">그렇지 않다</label></div>
+<div class="option"><input id="q37_3" name="q37" type="radio" value="3"/><label for="q37_3">보통이다</label></div>
+<div class="option"><input id="q37_4" name="q37" type="radio" value="4"/><label for="q37_4">그렇다</label></div>
+<div class="option"><input id="q37_5" name="q37" type="radio" value="5"/><label for="q37_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="priority">
+<div class="question-text">38. 교육활동과 직접 연관된 업무를 우선적으로 배치한다</div>
+<div class="options">
+<div class="option"><input id="q38_1" name="q38" type="radio" value="1"/><label for="q38_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q38_2" name="q38" type="radio" value="2"/><label for="q38_2">그렇지 않다</label></div>
+<div class="option"><input id="q38_3" name="q38" type="radio" value="3"/><label for="q38_3">보통이다</label></div>
+<div class="option"><input id="q38_4" name="q38" type="radio" value="4"/><label for="q38_4">그렇다</label></div>
+<div class="option"><input id="q38_5" name="q38" type="radio" value="5"/><label for="q38_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="priority">
+<div class="question-text">39. 법정 기한이 있는 업무는 여유를 두고 미리 처리한다</div>
+<div class="options">
+<div class="option"><input id="q39_1" name="q39" type="radio" value="1"/><label for="q39_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q39_2" name="q39" type="radio" value="2"/><label for="q39_2">그렇지 않다</label></div>
+<div class="option"><input id="q39_3" name="q39" type="radio" value="3"/><label for="q39_3">보통이다</label></div>
+<div class="option"><input id="q39_4" name="q39" type="radio" value="4"/><label for="q39_4">그렇다</label></div>
+<div class="option"><input id="q39_5" name="q39" type="radio" value="5"/><label for="q39_5">매우 그렇다</label></div>
+</div>
+</div><div class="question" data-category="priority">
+<div class="question-text">40. 업무량이 많을 때 불필요한 업무를 과감히 제외한다</div>
+<div class="options">
+<div class="option"><input id="q40_1" name="q40" type="radio" value="1"/><label for="q40_1">전혀 그렇지 않다</label></div>
+<div class="option"><input id="q40_2" name="q40" type="radio" value="2"/><label for="q40_2">그렇지 않다</label></div>
+<div class="option"><input id="q40_3" name="q40" type="radio" value="3"/><label for="q40_3">보통이다</label></div>
+<div class="option"><input id="q40_4" name="q40" type="radio" value="4"/><label for="q40_4">그렇다</label></div>
+<div class="option"><input id="q40_5" name="q40" type="radio" value="5"/><label for="q40_5">매우 그렇다</label></div>
+</div>
+</div></div></div><button class="calculate-btn" onclick="calculateResults()">📊 진단 결과 확인하기</button><div class="results" id="results"><h3>🎯 나의 업무 역량 진단 결과</h3><div class="score-summary" id="scoreSummary"></div><div class="suggestions" id="suggestions"></div></div></div></div><script>
+        // 카테고리별 문항 맵핑
+        const categoryMapping = {
+            planning: { name: '업무 계획 및 조직화', icon: '📋', questions: [1,2,3,4,5] },
+            digital: { name: '디지털 활용 능력', icon: '💻', questions: [6,7,8,9,10] },
+            communication: { name: '소통 및 협업', icon: '🤝', questions: [11,12,13,14,15] },
+            time: { name: '시간 관리', icon: '⏰', questions: [16,17,18,19,20] },
+            document: { name: '문서 작성 및 관리', icon: '📊', questions: [21,22,23,24,25] },
+            automation: { name: '업무 자동화/효율화', icon: '🔄', questions: [26,27,28,29,30] },
+            conflict: { name: '민원 및 갈등 대응', icon: '📞', questions: [31,32,33,34,35] },
+            priority: { name: '우선순위 설정', icon: '🎯', questions: [36,37,38,39,40] }
+        };
+
+        // 개선 제안 데이터베이스
+        const suggestions = {
+            planning: {
+                low: ['📅 연간 업무 캘린더 작성법 연수 추천', '📋 체크리스트 활용 업무 관리법 학습', '⏰ 업무 계획 수립 템플릿 활용하기'],
+                medium: ['📊 업무 분석 및 효율화 방법 학습', '🔄 정기적 업무 점검 루틴 만들기', '📁 디지털 파일 정리 시스템 구축'],
+                high: ['👨‍🏫 후배들에게 업무 계획법 멘토링', '📈 학교 업무 표준화 프로젝트 참여', '💡 업무 개선 아이디어 제안하기']
+            },
+            digital: {
+                low: ['💻 구글 워크스페이스 기초 연수 수강', '📱 기본 디지털 도구 사용법 익히기', '🔧 IT 담당자와의 1:1 멘토링 요청'],
+                medium: ['🚀 노션 활용 업무 자동화 연수', '🤖 AI 도구 활용법 중급 과정', '☁️ 클라우드 협업 도구 마스터하기'],
+                high: ['🎓 동료들에게 디지털 도구 교육', '💼 학교 디지털 전환 프로젝트 리드', '🔬 최신 에듀테크 도구 연구 및 도입']
+            },
+            communication: {
+                low: ['🗣️ 효과적 소통 기술 연수 참여', '👂 경청 및 공감 대화법 학습', '📞 학부모 상담 스킬 향상 과정'],
+                medium: ['🤝 팀 협업 및 갈등 해결 워크숍', '📋 회의 진행 및 퍼실리테이션 기법', '💬 온라인 소통 도구 활용법'],
+                high: ['🎤 학교 소통 문화 개선 리더 역할', '👥 신규 교사 소통 멘토링', '📢 대외 발표 및 홍보 활동 참여']
+            },
+            time: {
+                low: ['⏰ 시간 관리 매트릭스 활용법', '📅 스케줄 관리 앱 사용법 익히기', '🎯 우선순위 설정 원칙 학습'],
+                medium: ['🚫 업무 집중력 향상 기법', '⚡ 효율적 멀티태스킹 방법', '🧘 스트레스 관리 및 번아웃 예방'],
+                high: ['⏱️ 동료들에게 시간 관리 노하우 공유', '📊 학교 업무 시간 효율성 분석', '🎪 워크-라이프 밸런스 모범 사례 제시']
+            },
+            document: {
+                low: ['📝 공문서 작성 기본 교육', '📊 엑셀/스프레드시트 기초 과정', '📋 보고서 작성법 연수'],
+                medium: ['📈 데이터 시각화 및 차트 활용', '📑 문서 템플릿 제작 및 활용', '💾 체계적 파일 관리 시스템'],
+                high: ['✍️ 문서 작성 가이드 제작 참여', '📚 학교 양식 및 템플릿 표준화', '🎯 문서 품질 관리 담당']
+            },
+            automation: {
+                low: ['🔧 기본 자동화 도구 사용법', '📱 업무 효율화 앱 추천 및 활용', '💡 반복 업무 개선 아이디어 발굴'],
+                medium: ['🤖 매크로 및 자동화 스크립트 학습', '⚙️ 업무 프로세스 재설계 방법', '🔄 디지털 워크플로우 구축'],
+                high: ['🚀 학교 업무 자동화 시스템 개발', '👨‍💻 자동화 도구 개발 및 공유', '📋 업무 혁신 프로젝트 기획']
+            },
+            conflict: {
+                low: ['😌 감정 조절 및 스트레스 관리법', '🤝 기본 갈등 해결 기술', '📞 민원 응대 매뉴얼 숙지'],
+                medium: ['🎭 상황별 대응 시뮬레이션 연습', '⚖️ 객관적 판단력 향상 훈련', '📋 사례별 대응 가이드 학습'],
+                high: ['🛡️ 위기 상황 대응팀 참여', '👨‍🏫 갈등 중재 전문가 역할', '📚 민원 대응 매뉴얼 개선 참여']
+            },
+            priority: {
+                low: ['🎯 아이젠하워 매트릭스 활용법', '📊 업무 중요도 평가 기준 학습', '⏰ 데드라인 관리 시스템 구축'],
+                medium: ['⚖️ 업무 균형 조절 능력 향상', '🔄 유연한 우선순위 조정 기법', '📈 성과 중심 업무 배분법'],
+                high: ['🎪 전체 업무 흐름 조율 역할', '📋 학교 우선순위 체계 수립', '💼 업무 배분 및 조정 전문가']
+            }
+        };
+
+        function calculateResults() {
+            const totalQuestions = 40;
+            let answered = 0;
+            let totalScore = 0;
+            const categoryScores = {};
+
+            // 카테고리별 점수 초기화
+            Object.keys(categoryMapping).forEach(key => {
+                categoryScores[key] = { score: 0, count: 0, applicable: 0 };
+            });
+
+            // 답변 수집 및 점수 계산
+            for (let i = 1; i <= totalQuestions; i++) {
+                const answer = document.querySelector(`input[name="q${i}"]:checked`);
+                if (answer) {
+                    answered++;
+                    const score = parseInt(answer.value);
+                    totalScore += score;
+
+                    // 카테고리별 점수 계산 (해당없음 제외)
+                    Object.keys(categoryMapping).forEach(key => {
+                        if (categoryMapping[key].questions.includes(i)) {
+                            if (score > 0) { // 해당없음(0) 제외
+                                categoryScores[key].score += score;
+                                categoryScores[key].applicable++;
+                            }
+                            categoryScores[key].count++;
+                        }
+                    });
+                }
+            }
+
+            if (answered < totalQuestions) {
+                alert(`모든 문항에 답변해주세요. (${answered}/${totalQuestions} 완료)`);
+                return;
+            }
+
+            displayResults(totalScore, categoryScores);
+        }
+
+        function displayResults(totalScore, categoryScores) {
+            const resultsDiv = document.getElementById('results');
+            const scoreSummaryDiv = document.getElementById('scoreSummary');
+            const suggestionsDiv = document.getElementById('suggestions');
+
+            let scoreHtml = '';
+            let suggestionHtml = '';
+
+            // 총점 표시 (해당없음 제외한 실제 점수)
+            const actualMaxScore = Object.values(categoryScores).reduce((sum, cat) => sum + (cat.applicable * 5), 0);
+            const actualScore = Object.values(categoryScores).reduce((sum, cat) => sum + cat.score, 0);
+            const percentage = actualMaxScore > 0 ? Math.round((actualScore / actualMaxScore) * 100) : 0;
+
+            scoreHtml += `
+                <div class="score-item total">
+                    <span>총점</span>
+                    <span>${actualScore}/${actualMaxScore}점 (${percentage}%)</span>
+                </div>
+            `;
+
+            // 카테고리별 점수 및 제안 생성
+            Object.keys(categoryMapping).forEach(key => {
+                const category = categoryMapping[key];
+                const catScore = categoryScores[key];
+                const maxPossible = catScore.applicable * 5;
+                const catPercentage = maxPossible > 0 ? Math.round((catScore.score / maxPossible) * 100) : 0;
+
+                scoreHtml += `
+                    <div class="score-item">
+                        <span>${category.icon} ${category.name}</span>
+                        <span>${catScore.score}/${maxPossible}점 (${catPercentage}%)</span>
+                    </div>
+                `;
+
+                // 개선 제안 생성
+                if (maxPossible > 0) { // 해당 영역에 답변한 문항이 있는 경우만
+                    let level = 'medium';
+                    if (catPercentage < 60) level = 'low';
+                    else if (catPercentage >= 80) level = 'high';
+
+                    if (level === 'low') {
+                        suggestionHtml += `
+                            <div class="suggestion-item">
+                                <h4>⚠️ 개선 필요: ${category.icon} ${category.name}</h4>
+                                <ul>
+                                    ${suggestions[key][level].map(s => `<li>${s}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    } else if (level === 'high') {
+                        suggestionHtml += `
+                            <div class="strength-item">
+                                <h4>💪 강점 활용: ${category.icon} ${category.name}</h4>
+                                <ul>
+                                    ${suggestions[key][level].map(s => `<li>${s}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    }
+                }
+            });
+
+            // 전체 점수에 따른 종합 평가
+            let overallMessage = '';
+            if (percentage >= 80) {
+                overallMessage = '🌟 <strong>우수</strong>: 전반적으로 뛰어난 업무 역량을 보여줍니다!';
+            } else if (percentage >= 70) {
+                overallMessage = '👍 <strong>양호</strong>: 대부분의 영역에서 좋은 역량을 보여줍니다.';
+            } else if (percentage >= 60) {
+                overallMessage = '📈 <strong>보통</strong>: 몇 가지 영역에서 개선이 필요합니다.';
+            } else {
+                overallMessage = '💪 <strong>성장 필요</strong>: 체계적인 역량 개발이 권장됩니다.';
+            }
+
+            scoreSummaryDiv.innerHTML = scoreHtml + `<div style="margin-top: 15px; padding: 15px; background: #f0f8ff; border-radius: 5px; text-align: center;">${overallMessage}</div>`;
+            suggestionsDiv.innerHTML = suggestionHtml || '<div style="text-align: center; color: #666;">모든 영역에서 균형잡힌 역량을 보여주고 있습니다! 👏</div>';
+
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 페이지 로드시 총 문항 수 업데이트
+        document.addEventListener('DOMContentLoaded', function() {
+            const totalQuestions = document.querySelectorAll('.question').length;
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+        });
+    </script></body></html>
